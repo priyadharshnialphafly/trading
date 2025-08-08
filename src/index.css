@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Trading LMS Dark Theme */
+    --background: 221 45% 7%; /* #121826 */
+    --foreground: 0 0% 88%; /* #E0E0E0 */
+
+    --card: 218 35% 12%; /* #1B2333 */
+    --card-foreground: 0 0% 88%;
+
+    --popover: 218 35% 12%;
+    --popover-foreground: 0 0% 88%;
+
+    --primary: 174 100% 37%; /* #00BFA5 Trading Green */
+    --primary-foreground: 218 35% 12%;
+
+    --secondary: 218 35% 15%;
+    --secondary-foreground: 0 0% 88%;
+
+    --muted: 218 35% 15%;
+    --muted-foreground: 220 15% 63%; /* #8A93A7 */
+
+    --accent: 174 100% 37%;
+    --accent-foreground: 218 35% 12%;
+
+    --destructive: 353 70% 58%; /* #D94C5C Trading Red */
+    --destructive-foreground: 0 0% 88%;
+
+    --border: 218 25% 20%;
+    --input: 218 25% 20%;
+    --ring: 174 100% 37%;
+
+    --radius: 0.75rem;
+
+    /* Trading specific colors */
+    --trading-green: 174 100% 37%; /* #00BFA5 */
+    --trading-red: 353 70% 58%; /* #D94C5C */
+    --trading-blue: 221 45% 7%; /* #121826 */
+    --trading-slate: 218 35% 12%; /* #1B2333 */
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174 100% 37%), hsl(174 80% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(221 45% 7% / 0.9), hsl(218 35% 12% / 0.8));
+    --gradient-card: linear-gradient(145deg, hsl(218 35% 12%), hsl(218 25% 15%));
+    
+    /* Shadows and effects */
+    --shadow-trading: 0 10px 30px -5px hsl(174 100% 37% / 0.3);
+    --shadow-card: 0 8px 32px hsl(221 45% 7% / 0.4);
+    --shadow-glow: 0 0 20px hsl(174 100% 37% / 0.5);
+
+    --sidebar-background: 218 35% 12%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 174 100% 37%;
+    --sidebar-primary-foreground: 218 35% 12%;
+    --sidebar-accent: 218 35% 15%;
+    --sidebar-accent-foreground: 0 0% 88%;
+    --sidebar-border: 218 25% 20%;
+    --sidebar-ring: 174 100% 37%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Trading specific component styles */
+  .trading-card {
+    @apply bg-gradient-to-br from-card to-secondary border border-border/50 rounded-lg backdrop-blur-sm;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .trading-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-trading);
+  }
+  
+  .market-ticker {
+    animation: scroll-left 30s linear infinite;
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .glow-button {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glow-button:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .progress-bar {
+    background: linear-gradient(90deg, hsl(var(--trading-green)), hsl(var(--primary)));
+    animation: progress-fill 2s ease-out;
+  }
+  
+  @keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  
+  @keyframes progress-fill {
+    0% { width: 0%; }
+    100% { width: var(--progress-width, 75%); }
+  }
+  
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+}
